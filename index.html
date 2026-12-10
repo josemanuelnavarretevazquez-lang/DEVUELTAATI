@@ -2,8 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#F5F0E8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Las cosas que no te digo todos los días</title>
 <meta name="description" content="Para Camila.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,9 +20,7 @@
    Autor: José Manuel Navarrete Vázquez
    ============================================================================ */
 
-/* ============================================================================
-   SECCIÓN 1: VARIABLES GLOBALES
-   ============================================================================ */
+/* SECCIÓN 1: VARIABLES GLOBALES */
 :root {
   --marfil: #F5F0E8;
   --crema: #EAE0D2;
@@ -39,16 +41,11 @@
   --sombra-video: 0 12px 40px rgba(0, 0, 0, 0.35);
 
   --transicion: cubic-bezier(0.4, 0, 0.2, 1);
-  --transicion-rapida: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-
   --radio: 4px;
   --radio-pequeno: 2px;
-  --radio-grande: 8px;
 }
 
-/* ============================================================================
-   SECCIÓN 2: RESET Y BASE
-   ============================================================================ */
+/* SECCIÓN 2: RESET Y BASE */
 * {
   margin: 0;
   padding: 0;
@@ -81,6 +78,7 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
 }
 
 ::selection {
@@ -101,13 +99,7 @@ body {
   border-radius: 4px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--dorado);
-}
-
-/* ============================================================================
-   SECCIÓN 3: BARRA DE PROGRESO
-   ============================================================================ */
+/* SECCIÓN 3: BARRA DE PROGRESO */
 .progress-bar {
   position: fixed;
   top: 0;
@@ -127,12 +119,10 @@ body {
   box-shadow: 0 0 10px rgba(183, 155, 114, 0.5);
 }
 
-/* ============================================================================
-   SECCIÓN 4: BOTÓN DE MÚSICA FLOTANTE
-   ============================================================================ */
+/* SECCIÓN 4: BOTÓN DE MÚSICA */
 .music-btn {
   position: fixed;
-  bottom: 22px;
+  bottom: calc(22px + env(safe-area-inset-bottom));
   right: 22px;
   width: 48px;
   height: 48px;
@@ -149,6 +139,13 @@ body {
   align-items: center;
   justify-content: center;
   -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.music-btn.available {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .music-btn:hover,
@@ -177,9 +174,7 @@ body {
   50% { transform: scale(1.15); }
 }
 
-/* ============================================================================
-   SECCIÓN 5: ESCENAS
-   ============================================================================ */
+/* SECCIÓN 5: ESCENAS */
 .scene {
   display: none;
   min-height: 100vh;
@@ -209,9 +204,7 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ============================================================================
-   SECCIÓN 6: REVEAL
-   ============================================================================ */
+/* SECCIÓN 6: REVEAL */
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -223,9 +216,7 @@ body {
   transform: translateY(0);
 }
 
-/* ============================================================================
-   SECCIÓN 7: TIPOGRAFÍA GENERAL
-   ============================================================================ */
+/* SECCIÓN 7: TIPOGRAFÍA */
 h1, h2, h3, h4 {
   font-family: var(--fuente-serif);
   font-weight: 400;
@@ -264,9 +255,7 @@ h1, h2, h3, h4 {
 .ornament::before { left: -10px; }
 .ornament::after { right: -10px; }
 
-/* ============================================================================
-   SECCIÓN 8: BOTONES
-   ============================================================================ */
+/* SECCIÓN 8: BOTONES */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -325,11 +314,80 @@ h1, h2, h3, h4 {
   justify-content: center;
   flex-wrap: wrap;
   margin-top: 16px;
+  flex-direction: column;
+  align-items: center;
 }
 
-/* ============================================================================
-   SECCIÓN 9: ESCENA 1 — DISCULPA
-   ============================================================================ */
+/* SECCIÓN 9: ESCENA 0 — PANTALLA DE INICIO */
+.scene-start .scene-inner {
+  max-width: 640px;
+  gap: 40px;
+  text-align: center;
+  min-height: 80vh;
+  justify-content: center;
+}
+
+.start-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--dorado-claro), var(--dorado));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 30px rgba(183, 155, 114, 0.4);
+  position: relative;
+}
+
+.start-icon::before {
+  content: '♥';
+  color: var(--blanco);
+  font-size: 42px;
+  line-height: 1;
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.12); }
+  50% { transform: scale(1); }
+  75% { transform: scale(1.08); }
+}
+
+.start-title {
+  font-family: var(--fuente-serif);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--cafe);
+  max-width: 580px;
+}
+
+.start-sub {
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  color: var(--gris);
+  max-width: 520px;
+  line-height: 1.85;
+  font-style: italic;
+}
+
+.start-note {
+  font-size: 11px;
+  color: var(--dorado);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.start-big-btn {
+  padding: 18px 56px;
+  font-size: 14px;
+  letter-spacing: 0.25em;
+}
+
+/* SECCIÓN 10: ESCENA 1 — DISCULPA */
 .scene-disculpa .scene-inner {
   max-width: 680px;
   gap: 36px;
@@ -378,9 +436,7 @@ h1, h2, h3, h4 {
   text-align: center;
 }
 
-/* ============================================================================
-   SECCIÓN 10: ESCENA 2 — INTRO
-   ============================================================================ */
+/* SECCIÓN 11: ESCENA 2 — INTRO */
 .scene-intro .scene-inner {
   gap: 48px;
   text-align: center;
@@ -403,9 +459,7 @@ h1, h2, h3, h4 {
   line-height: 1.85;
 }
 
-/* ============================================================================
-   SECCIÓN 11: ESCENA 3 — EXPLICACIÓN
-   ============================================================================ */
+/* SECCIÓN 12: ESCENA 3 — EXPLICACIÓN */
 .explanation {
   max-width: 680px;
   display: flex;
@@ -431,9 +485,7 @@ h1, h2, h3, h4 {
   font-weight: 500;
 }
 
-/* ============================================================================
-   SECCIÓN 12: ESCENA 4 — SOBRES
-   ============================================================================ */
+/* SECCIÓN 13: ESCENA 4 — SOBRES */
 .scene-header {
   text-align: center;
   display: flex;
@@ -549,9 +601,7 @@ h1, h2, h3, h4 {
   z-index: 1;
 }
 
-/* ============================================================================
-   SECCIÓN 13: MODAL
-   ============================================================================ */
+/* SECCIÓN 14: MODAL */
 .modal {
   position: fixed;
   inset: 0;
@@ -592,6 +642,7 @@ h1, h2, h3, h4 {
   box-shadow: var(--sombra-fuerte);
   animation: modalIn 0.6s var(--transicion);
   z-index: 1;
+  -webkit-overflow-scrolling: touch;
 }
 
 @keyframes modalIn {
@@ -663,9 +714,7 @@ h1, h2, h3, h4 {
   to { opacity: 1; transform: translateX(0); }
 }
 
-/* ============================================================================
-   SECCIÓN 14: ESCENA 5 — DÍAS GRISES
-   ============================================================================ */
+/* SECCIÓN 15: ESCENA 5 — DÍAS GRISES */
 .scene-gris {
   background: linear-gradient(180deg, #2a241f 0%, #1e1a16 100%);
   color: var(--crema);
@@ -680,10 +729,6 @@ h1, h2, h3, h4 {
 .scene-gris h2,
 .scene-gris h3 {
   color: var(--crema);
-}
-
-.scene-gris .ornament {
-  background: var(--dorado);
 }
 
 .scene-gris .scene-header p {
@@ -776,9 +821,7 @@ h1, h2, h3, h4 {
   50% { opacity: 0; }
 }
 
-/* ============================================================================
-   SECCIÓN 15: ESCENA 6 — LO QUE QUIERO CONSTRUIR
-   ============================================================================ */
+/* SECCIÓN 16: ESCENA 6 — CONSTRUIR */
 .build-list {
   display: flex;
   flex-direction: column;
@@ -825,9 +868,7 @@ h1, h2, h3, h4 {
   border-top: 1px solid rgba(183, 155, 114, 0.3);
 }
 
-/* ============================================================================
-   SECCIÓN 16: ESCENA 7 — CARTA FINAL
-   ============================================================================ */
+/* SECCIÓN 17: ESCENA 7 — CARTA FINAL */
 .letter-paper {
   background: var(--blanco);
   width: 100%;
@@ -904,9 +945,7 @@ h1, h2, h3, h4 {
   color: var(--gris);
 }
 
-/* ============================================================================
-   SECCIÓN 17: ESCENA 8 — CIERRE
-   ============================================================================ */
+/* SECCIÓN 18: ESCENA 8 — CIERRE */
 .scene-cierre .scene-inner {
   text-align: center;
   gap: 32px;
@@ -938,9 +977,7 @@ h1, h2, h3, h4 {
   border-top: 1px solid rgba(183, 155, 114, 0.25);
 }
 
-/* ============================================================================
-   SECCIÓN 18: ESCENA 9 — VIDEO MUSICAL
-   ============================================================================ */
+/* SECCIÓN 19: ESCENA 9 — VIDEO */
 .scene-video .scene-inner {
   max-width: 760px;
   gap: 32px;
@@ -1053,9 +1090,7 @@ h1, h2, h3, h4 {
   pointer-events: auto;
 }
 
-/* ============================================================================
-   SECCIÓN 19: RESPONSIVE
-   ============================================================================ */
+/* SECCIÓN 20: RESPONSIVE */
 @media (max-width: 720px) {
   .scene { padding: 60px 20px 80px; }
   .scene-inner { gap: 28px; }
@@ -1069,6 +1104,10 @@ h1, h2, h3, h4 {
     font-size: 2.8em;
     padding: 2px 8px 0 0;
   }
+
+  .start-icon { width: 70px; height: 70px; }
+  .start-icon::before { font-size: 32px; }
+  .start-big-btn { padding: 16px 44px; font-size: 13px; }
 
   .modal-content { padding: 44px 26px 32px; }
   .modal-message { font-size: 1rem; padding-left: 14px; }
@@ -1084,7 +1123,13 @@ h1, h2, h3, h4 {
   .build-item p { font-size: 1rem; }
   .envelopes-grid { grid-template-columns: 1fr; }
   .btn { padding: 12px 28px; font-size: 12px; }
-  .music-btn { width: 44px; height: 44px; bottom: 16px; right: 16px; font-size: 18px; }
+  .music-btn {
+    width: 44px;
+    height: 44px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    right: 16px;
+    font-size: 18px;
+  }
   .video-play-circle { width: 64px; height: 64px; }
   .video-play-circle::before {
     border-left: 16px solid var(--cafe);
@@ -1095,18 +1140,17 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 400px) {
-  .nav-buttons .btn { flex: 1 1 auto; padding: 12px 18px; }
+  .nav-buttons .btn { width: 100%; max-width: 280px; }
   .scene { padding: 50px 16px 70px; }
   .disculpa-title { font-size: 1.8rem; }
   .intro-title { font-size: 1.9rem; }
+  .start-title { font-size: 1.7rem; }
   .letter-paper { padding: 36px 20px; }
   .letter-paper::before { inset: 8px; }
   .thought-card { padding: 20px 18px; }
 }
 
-/* ============================================================================
-   SECCIÓN 20: ACCESIBILIDAD
-   ============================================================================ */
+/* SECCIÓN 21: ACCESIBILIDAD */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -1117,6 +1161,7 @@ h1, h2, h3, h4 {
   .rain-drop { animation: none !important; display: none; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .music-btn.playing .music-icon { animation: none !important; }
+  .start-icon::before { animation: none !important; }
 }
 
 :focus-visible {
@@ -1124,24 +1169,11 @@ h1, h2, h3, h4 {
   outline-offset: 3px;
   border-radius: 2px;
 }
-
-/* ============================================================================
-   SECCIÓN 21: IMPRESIÓN
-   ============================================================================ */
-@media print {
-  .music-btn, .progress-bar, .video-play-btn, .nav-buttons {
-    display: none !important;
-  }
-  .scene { display: block !important; page-break-after: always; min-height: auto; }
-  .scene-gris { background: white; color: black; }
-}
 </style>
 </head>
 <body>
 
-<!-- ============================================================================
-     AUDIOS DE FONDO
-     ============================================================================ -->
+<!-- AUDIOS -->
 <audio id="song1" loop preload="auto">
   <source src="SONG1.mp3" type="audio/mpeg">
 </audio>
@@ -1154,9 +1186,7 @@ h1, h2, h3, h4 {
   <source src="SONG3.mp3" type="audio/mpeg">
 </audio>
 
-<!-- ============================================================================
-     BOTÓN FLOTANTE DE MÚSICA
-     ============================================================================ -->
+<!-- BOTÓN DE MÚSICA -->
 <button
   class="music-btn"
   id="musicBtn"
@@ -1167,23 +1197,49 @@ h1, h2, h3, h4 {
   <span class="music-icon" aria-hidden="true">♪</span>
 </button>
 
-<!-- ============================================================================
-     BARRA DE PROGRESO
-     ============================================================================ -->
+<!-- BARRA DE PROGRESO -->
 <div class="progress-bar" aria-hidden="true">
   <div class="progress-fill" id="progressFill"></div>
 </div>
 
-<!-- ============================================================================
-     CONTENIDO PRINCIPAL
-     ============================================================================ -->
+<!-- CONTENIDO PRINCIPAL -->
 <main id="app">
 
-  <!-- ==========================================================================
-       ESCENA 1: DISCULPA
-       ========================================================================== -->
+  <!-- ESCENA 0: PANTALLA DE INICIO -->
   <section
-    class="scene scene-disculpa active"
+    class="scene scene-start active"
+    id="scene-0"
+    aria-label="Pantalla de inicio"
+  >
+    <div class="scene-inner">
+      <div class="start-icon reveal" data-delay="200" aria-hidden="true"></div>
+
+      <span class="small-caps reveal" data-delay="500">
+        Para ti, Camila
+      </span>
+
+      <h1 class="start-title reveal" data-delay="700">
+        Las cosas que no te digo todos los días
+      </h1>
+
+      <p class="start-sub reveal" data-delay="1000">
+        Una experiencia hecha para ti. Con tiempo. Con calma. Con todo mi amor.
+      </p>
+
+      <div class="nav-buttons reveal" data-delay="1300">
+        <button class="btn btn-primary start-big-btn" data-action="next">
+          Comenzar
+        </button>
+        <span class="start-note">
+          🎵 Sube el volumen. La música empieza al tocar.
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESCENA 1: DISCULPA -->
+  <section
+    class="scene scene-disculpa"
     id="scene-1"
     aria-label="Una disculpa antes de empezar"
   >
@@ -1236,9 +1292,7 @@ h1, h2, h3, h4 {
     </div>
   </section>
 
-  <!-- ==========================================================================
-       ESCENA 2: INTRO
-       ========================================================================== -->
+  <!-- ESCENA 2: INTRO -->
   <section
     class="scene scene-intro"
     id="scene-2"
@@ -1267,9 +1321,7 @@ h1, h2, h3, h4 {
     </div>
   </section>
 
-  <!-- ==========================================================================
-       ESCENA 3: EXPLICACIÓN
-       ========================================================================== -->
+  <!-- ESCENA 3: EXPLICACIÓN -->
   <section
     class="scene"
     id="scene-3"
@@ -1305,9 +1357,7 @@ h1, h2, h3, h4 {
     </div>
   </section>
 
-  <!-- ==========================================================================
-       ESCENA 4: SOBRES
-       ========================================================================== -->
+  <!-- ESCENA 4: SOBRES -->
   <section
     class="scene"
     id="scene-4"
@@ -1345,9 +1395,7 @@ h1, h2, h3, h4 {
     </div>
   </section>
 
-  <!-- ==========================================================================
-       ESCENA 5: DÍAS GRISES
-       ========================================================================== -->
+  <!-- ESCENA 5: DÍAS GRISES -->
   <section
     class="scene scene-gris"
     id="scene-5"
@@ -1458,9 +1506,7 @@ h1, h2, h3, h4 {
     </div>
   </section>
 
-  <!-- ==========================================================================
-       ESCENA 6: LO QUE QUIERO CONSTRUIR CONTIGO
-       ========================================================================== -->
+  <!-- ESCENA 6: CONSTRUIR CONTIGO -->
   <section
     class="scene"
     id="scene-6"
@@ -1547,9 +1593,7 @@ h1, h2, h3, h4 {
     </div>
   </section>
 
-  <!-- ==========================================================================
-       ESCENA 7: CARTA FINAL
-       ========================================================================== -->
+  <!-- ESCENA 7: CARTA FINAL -->
   <section
     class="scene"
     id="scene-7"
@@ -1663,9 +1707,7 @@ de no dejar de aprender.</div>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       ESCENA 8: CIERRE
-       ========================================================================== -->
+  <!-- ESCENA 8: CIERRE -->
   <section
     class="scene scene-cierre"
     id="scene-8"
@@ -1696,9 +1738,7 @@ de no dejar de aprender.</div>
     </div>
   </section>
 
-  <!-- ==========================================================================
-       ESCENA 9: VIDEO MUSICAL
-       ========================================================================== -->
+  <!-- ESCENA 9: VIDEO MUSICAL -->
   <section
     class="scene scene-video"
     id="scene-9"
@@ -1725,6 +1765,8 @@ de no dejar de aprender.</div>
           id="finalVideo"
           preload="metadata"
           playsinline
+          webkit-playsinline
+          x5-playsinline
           controls
           aria-label="Video musical dedicado a Camila"
         >
@@ -1762,9 +1804,7 @@ de no dejar de aprender.</div>
 
 </main>
 
-<!-- ============================================================================
-     MODAL
-     ============================================================================ -->
+<!-- MODAL -->
 <div
   class="modal"
   id="modal"
@@ -1790,13 +1830,9 @@ de no dejar de aprender.</div>
   </div>
 </div>
 
-<!-- ============================================================================
-     JAVASCRIPT
-     ============================================================================ -->
+<!-- JAVASCRIPT -->
 <script>
-/* ============================================================================
-   SECCIÓN 1: DATOS DE LAS CATEGORÍAS Y MENSAJES
-   ============================================================================ */
+/* SECCIÓN 1: DATOS */
 const categories = [
   {
     id: 'A',
@@ -1871,16 +1907,12 @@ const categories = [
   }
 ];
 
-/* ============================================================================
-   SECCIÓN 2: ESTADO GLOBAL
-   ============================================================================ */
+/* SECCIÓN 2: ESTADO */
 const scenes = Array.from(document.querySelectorAll('.scene'));
 const progressFill = document.getElementById('progressFill');
 let currentScene = 0;
 
-/* ============================================================================
-   SECCIÓN 3: MÚSICA POR SECCIÓN
-   ============================================================================ */
+/* SECCIÓN 3: MÚSICA */
 const songs = {
   1: document.getElementById('song1'),
   2: document.getElementById('song2'),
@@ -1888,8 +1920,7 @@ const songs = {
 };
 
 const musicBtn = document.getElementById('musicBtn');
-
-const sceneSongMap = [1, 1, 1, 1, 2, 2, 3, 3, null];
+const sceneSongMap = [1, 1, 1, 1, 1, 2, 2, 3, 3, null];
 
 let activeSongId = null;
 let musicStarted = false;
@@ -1898,8 +1929,24 @@ let musicUserPaused = false;
 Object.values(songs).forEach(audio => {
   if (audio) {
     audio.volume = 0.28;
+    audio.load();
   }
 });
+
+function playSong(song) {
+  const promise = song.play();
+  if (promise !== undefined) {
+    promise
+      .then(() => {
+        musicBtn.classList.add('playing');
+        musicBtn.classList.add('available');
+        musicBtn.setAttribute('aria-pressed', 'true');
+      })
+      .catch(() => {
+        musicBtn.classList.remove('playing');
+      });
+  }
+}
 
 function setSong(songId) {
   if (songId === activeSongId) return;
@@ -1920,12 +1967,7 @@ function setSong(songId) {
   if (!song) return;
 
   if (musicStarted && !musicUserPaused) {
-    song.play()
-      .then(() => {
-        musicBtn.classList.add('playing');
-        musicBtn.setAttribute('aria-pressed', 'true');
-      })
-      .catch(() => {});
+    playSong(song);
   } else {
     musicBtn.classList.remove('playing');
     musicBtn.setAttribute('aria-pressed', 'false');
@@ -1937,12 +1979,7 @@ musicBtn.addEventListener('click', () => {
     activeSongId = 1;
     musicStarted = true;
     musicUserPaused = false;
-    songs[1].play()
-      .then(() => {
-        musicBtn.classList.add('playing');
-        musicBtn.setAttribute('aria-pressed', 'true');
-      })
-      .catch(() => {});
+    playSong(songs[1]);
     return;
   }
 
@@ -1952,12 +1989,7 @@ musicBtn.addEventListener('click', () => {
   if (song.paused) {
     musicUserPaused = false;
     musicStarted = true;
-    song.play()
-      .then(() => {
-        musicBtn.classList.add('playing');
-        musicBtn.setAttribute('aria-pressed', 'true');
-      })
-      .catch(() => {});
+    playSong(song);
   } else {
     musicUserPaused = true;
     song.pause();
@@ -1966,9 +1998,7 @@ musicBtn.addEventListener('click', () => {
   }
 });
 
-/* ============================================================================
-   SECCIÓN 4: OBSERVADORES
-   ============================================================================ */
+/* SECCIÓN 4: OBSERVADORES */
 const revealObserver = new IntersectionObserver(
   entries => {
     entries.forEach(entry => {
@@ -2011,9 +2041,7 @@ function typeText(el) {
   }, speed);
 }
 
-/* ============================================================================
-   SECCIÓN 5: RENDER DE SOBRES
-   ============================================================================ */
+/* SECCIÓN 5: SOBRES */
 function renderEnvelopes() {
   const grid = document.getElementById('envelopesGrid');
   if (!grid || grid.children.length) return;
@@ -2035,9 +2063,7 @@ function renderEnvelopes() {
   });
 }
 
-/* ============================================================================
-   SECCIÓN 6: MODAL
-   ============================================================================ */
+/* SECCIÓN 6: MODAL */
 const modal = document.getElementById('modal');
 const modalTitle = modal.querySelector('.modal-title');
 const modalBody = modal.querySelector('.modal-body');
@@ -2101,9 +2127,7 @@ modal.addEventListener('keydown', e => {
   }
 });
 
-/* ============================================================================
-   SECCIÓN 7: VIDEO FINAL
-   ============================================================================ */
+/* SECCIÓN 7: VIDEO */
 const finalVideo = document.getElementById('finalVideo');
 const videoPlayBtn = document.getElementById('videoPlayBtn');
 const videoNav = document.getElementById('videoNav');
@@ -2127,13 +2151,7 @@ function onVideoEnded() {
     songs[activeSongId] &&
     !musicUserPaused
   ) {
-    songs[activeSongId]
-      .play()
-      .then(() => {
-        musicBtn.classList.add('playing');
-        musicBtn.setAttribute('aria-pressed', 'true');
-      })
-      .catch(() => {});
+    playSong(songs[activeSongId]);
   }
   musicWasPlayingBeforeVideo = false;
 }
@@ -2146,9 +2164,7 @@ if (videoPlayBtn && finalVideo) {
   finalVideo.addEventListener('ended', onVideoEnded);
 }
 
-/* ============================================================================
-   SECCIÓN 8: NAVEGACIÓN
-   ============================================================================ */
+/* SECCIÓN 8: NAVEGACIÓN */
 function goToScene(index) {
   if (index < 0 || index >= scenes.length) return;
 
@@ -2208,9 +2224,7 @@ function resetExperience() {
   goToScene(0);
 }
 
-/* ============================================================================
-   SECCIÓN 9: LLUVIA
-   ============================================================================ */
+/* SECCIÓN 9: LLUVIA */
 function createRain() {
   const container = document.querySelector('.rain-container');
   if (!container || container.children.length > 0) return;
@@ -2228,9 +2242,7 @@ function createRain() {
   }
 }
 
-/* ============================================================================
-   SECCIÓN 10: EVENTOS GLOBALES
-   ============================================================================ */
+/* SECCIÓN 10: EVENTOS GLOBALES */
 document.addEventListener('click', e => {
   const btn = e.target.closest('[data-action]');
   if (!btn) return;
@@ -2238,9 +2250,13 @@ document.addEventListener('click', e => {
   const action = btn.dataset.action;
 
   if (action === 'next') {
+    // Si es el primer "next" (desde la pantalla de inicio), arranca la música
     if (!musicStarted) {
       musicStarted = true;
       musicUserPaused = false;
+      activeSongId = 1;
+      playSong(songs[1]);
+      musicBtn.classList.add('available');
     }
     goToScene(currentScene + 1);
   }
@@ -2262,6 +2278,9 @@ document.addEventListener('keydown', e => {
     if (!musicStarted) {
       musicStarted = true;
       musicUserPaused = false;
+      activeSongId = 1;
+      playSong(songs[1]);
+      musicBtn.classList.add('available');
     }
     goToScene(currentScene + 1);
   }
@@ -2271,9 +2290,7 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* ============================================================================
-   SECCIÓN 11: INICIALIZACIÓN
-   ============================================================================ */
+/* SECCIÓN 11: INICIALIZACIÓN */
 document.addEventListener('DOMContentLoaded', () => {
   renderEnvelopes();
   updateProgress(0);
